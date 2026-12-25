@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DropCode — Share anything with just 4 characters</title>
+  <meta name="description" content="Share text, code, images and files with a 4-character code. No login, no sign-up, no clutter.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 5.5C12 3 25 2.6 30.5 5.8 35 8.5 36.5 15 35 21.5 33.6 28 30 34 23.5 35.5 17 37 9 35.5 5.8 30.5 2.6 25.5 2.8 12 7 5.5Z' fill='%236b4df0'/%3E%3Cpath d='M23.5 11.5v12' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='18.5' cy='19' r='4.8' fill='none' stroke='%23fff' stroke-width='3.2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Shantell+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="DropCode home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M7 5.5C12 3 25 2.6 30.5 5.8 35 8.5 36.5 15 35 21.5 33.6 28 30 34 23.5 35.5 17 37 9 35.5 5.8 30.5 2.6 25.5 2.8 12 7 5.5Z" fill="#6b4df0"/>
+        <path d="M23.5 11.5v12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="18.5" cy="19" r="4.8" fill="none" stroke="#fff" stroke-width="3.2"/>
+      </svg>
+      <span class="brand-name">dropcode</span>
+      <span class="beta-pill">beta</span>
+      <svg class="brand-dash" viewBox="0 0 120 34" aria-hidden="true"><path d="M4 26 C 22 6, 44 30, 64 14 C 80 2, 96 18, 114 6" fill="none" stroke="#1e1e27" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/></svg>
+    </a>
+
+    <nav class="topnav" aria-label="Primary">
+      <a class="nav-link" href="#receiveCard" id="howLink">How it works</a>
+      <a class="nav-link is-active" href="#sharesCard" id="mySharesLink">My Shares <span class="count-badge" id="navSharesCount" aria-label="Saved shares">0</span></a>
+      <button type="button" class="nav-link" data-info="api">API</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>No login needed</span>
+      <button type="button" class="top-icon-btn" data-info="github" aria-label="About the DropCode source" title="About DropCode">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.5c-4 1.3-4-2-5.5-2.5M15 21.5v-3.4c0-.9.3-1.6.8-2.1 2.7-.3 5.4-1.3 5.4-5.9a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C8 3.4 7 3.7 7 3.7a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 5.6 10c0 4.6 2.7 5.6 5.4 5.9.4.4.7 1 .7 1.7v3.9"/></svg>
+      </button>
+      <a class="btn-cta" href="#sendCard" id="ctaShare">Share something
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14m0 0-5-5m5 5-5 5"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-main">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>No account. No clutter. Just a 4-character code.</p>
+        <h1 id="heroTitle">Share anything with<br><span class="hero-mark">just 4 characters.
+          <svg class="mark-line" viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 12 C 86 4, 196 3, 304 8 C 344 10, 384 10, 415 6" fill="none" stroke="#8b6df5" stroke-width="9" stroke-linecap="round"/>
+            <path d="M50 21 C 142 15, 252 15, 390 18" fill="none" stroke="#8b6df5" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </span></h1>
+
+        <svg class="doodle doodle-burst" viewBox="0 0 44 46" aria-hidden="true"><path d="M22 20 8 6M26 18 22 2M29 21 43 12" fill="none" stroke="#8b6df5" stroke-width="4.5" stroke-linecap="round"/></svg>
+        <svg class="doodle doodle-heart" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 26S4 18.5 4 10.5A6.5 6.5 0 0 1 17 7a6.5 6.5 0 0 1 13 3.5C30 18.5 17 26 17 26z" fill="none" stroke="#1e1e27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="doodle doodle-star" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l3.4 8 8.6.7-6.5 5.7 2 8.4L15 21.4 7.5 25.8l2-8.4L3 11.7 11.6 11z" fill="none" stroke="#1e1e27" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="doodle doodle-spark1" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2c1.6 7 4.4 9.8 11.4 11.4C19.4 15 16.6 17.8 15 24.8 13.4 17.8 10.6 15 3.6 13.4 10.6 11.8 13.4 9 15 2z" fill="none" stroke="#1e1e27" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="doodle doodle-spark2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.4 5.4 3.6 7.6 9 9-5.4 1.4-7.6 3.6-9 9-1.4-5.4-3.6-7.6-9-9 5.4-1.4 7.6-3.6 9-9z" fill="none" stroke="#8b6df5" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <svg class="doodle doodle-burst2" viewBox="0 0 40 34" aria-hidden="true"><path d="M6 8 16 18M2 22l13-3M20 28l2-11" fill="none" stroke="#1e1e27" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="hero-aside">
+        <p>Paste text or code, drop a file or image, or paste a screenshot — get a code anyone can use to fetch it instantly. No sign-up, ever.</p>
+        <ul class="hero-features">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg>Encrypted in transit</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.8 5.5 13.4h6L10 21.2l8-10.6h-6L13 2.8z"/></svg>Instant links</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 1.9"/></svg>Auto-expires</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ SEND + RECEIVE ============================ -->
+    <div class="board-top">
+      <span class="tape tape-send" aria-hidden="true"></span>
+      <span class="tape tape-receive" aria-hidden="true"></span>
+
+      <!-- ============================ SEND ============================ -->
+      <section class="card send-card" id="sendCard" aria-labelledby="sendTitle">
+        <div class="card-head">
+          <span class="head-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 15.5V5m0 0L7.5 9.5M12 5l4.5 4.5"/><path d="M5 15.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-2.5"/></svg>
+          </span>
+          <div class="head-text">
+            <h2 id="sendTitle">Send</h2>
+            <p class="card-sub">Text, code, file or image</p>
+          </div>
+          <p class="head-aside">Ctrl+V to paste a screenshot
+            <svg class="curly-arrow" viewBox="0 0 30 30" aria-hidden="true"><path d="M25 4c3 9-4 19-15 19M14 17l-5 6 8 2" fill="none" stroke="#1e1e27" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </p>
+        </div>
+
+        <div id="sendForm">
+          <div class="tabs" role="tablist" aria-label="What are you sharing?">
+            <button type="button" id="textTab" class="tab active" role="tab" aria-selected="true" aria-controls="textPane">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l4.3-1 9.8-9.8a2.1 2.1 0 0 0-2.9-2.9l-9.8 9.8L4 19.5z"/><path d="M13.5 7.5l3 3"/></svg>Text
+            </button>
+            <button type="button" id="codeTab" class="tab" role="tab" aria-selected="false" aria-controls="textPane">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5M13.4 4.8l-2.8 14.4"/></svg>Code
+            </button>
+            <button type="button" id="fileTab" class="tab" role="tab" aria-selected="false" aria-controls="filePane">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.8 1.8 0 0 1-2.5-2.5l7.7-7.7"/></svg>File
+            </button>
+            <button type="button" id="imageTab" class="tab" role="tab" aria-selected="false" aria-controls="filePane">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg>Image
+            </button>
+          </div>
+
+          <div class="editor-area mode-text" id="editorArea">
+            <div id="textPane" class="tab-pane text-pane" role="tabpanel" aria-labelledby="textTab">
+              <div class="editor-shell">
+                <div class="editor-bar">
+                  <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="editor-file"><span id="editorFileName">note.txt</span>
+                    <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+                  </span>
+                  <span class="editor-meta" id="editorFileMeta">Plain text · UTF-8</span>
+                </div>
+                <div class="editor-body">
+                  <div class="editor-gutter" id="editorGutter" aria-hidden="true">1</div>
+                  <label for="sendText" class="sr-only">Text to share</label>
+                  <textarea id="sendText" rows="6" wrap="off" placeholder="Paste text, code or a secret note here…" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="200000"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div id="filePane" class="tab-pane file-pane" role="tabpanel" aria-labelledby="fileTab">
+              <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose a file to share, or drop one here">
+                <svg class="cloud-doodle" viewBox="0 0 76 54" aria-hidden="true">
+                  <path d="M20 44C9 44 5 34 14 29c-2-11 11-17 20-10 4-9 19-8 21 3 10-2 17 7 11 15-2 3-6 5-11 5" fill="none" stroke="#6b4df0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M27 30l7-6 7 6M34 24v10" fill="none" stroke="#6b4df0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M52 46c4-3 9-2 11 1" fill="none" stroke="#6b4df0" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+                </svg>
+                <div class="drop-copy">
+                  <p class="drop-title">Drag &amp; drop a file or image here</p>
+                  <p class="drop-sub">or browse files • up to 50 MB • images, zips, pdfs &amp; more</p>
+                </div>
+                <span class="browse-btn" aria-hidden="true">Browse</span>
+              </div>
+              <input id="fileInput" type="file" hidden>
+
+              <div id="selectedFile" class="selected-file" hidden>
+                <svg class="file-illustration" viewBox="0 0 48 56" aria-hidden="true">
+                  <path d="M9 5h19l11 11v35H9z" fill="#fffdf8" stroke="#1e1e27" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M28 5v11h11" fill="#e9e2ff" stroke="#1e1e27" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M16 28h16M16 35h16M16 42h10" fill="none" stroke="#1e1e27" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div class="selected-file-info">
+                  <span id="selectedFileName" class="selected-file-name"></span>
+                  <span id="selectedFileSize" class="selected-file-size"></span>
+                </div>
+                <button type="button" id="removeFileBtn" class="file-remove">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="options">
+            <div class="options-row name-row">
+              <label class="options-label" for="shareNameInput" id="nameLabel">Name</label>
+              <div class="name-box">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.8 4.5H19a.5.5 0 0 1 .5.5v7.2a1 1 0 0 1-.3.7l-6.6 6.6a1.2 1.2 0 0 1-1.7 0l-5.9-5.9a1.2 1.2 0 0 1 0-1.7l6.6-6.6a1 1 0 0 1 .7-.3z"/><circle cx="15.3" cy="8.7" r="1.3"/></svg>
+                <input id="shareNameInput" type="text" maxlength="80" placeholder="Optional — e.g. meeting notes" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" title="Optional name for this share. Files and images are sent with this name too.">
+              </div>
+            </div>
+
+            <div class="options-row expiry-row">
+              <span class="options-label" id="expiryLabel">Expires in</span>
+              <div class="expiry-control" role="group" aria-labelledby="expiryLabel">
+                <button type="button" class="expiry-chip" data-minutes="10" aria-pressed="false">10 min</button>
+                <button type="button" class="expiry-chip selected" data-minutes="60" aria-pressed="true">1 hour</button>
+                <button type="button" class="expiry-chip" data-minutes="1440" aria-pressed="false">1 day</button>
+                <button type="button" class="expiry-chip" data-minutes="10080" aria-pressed="false">7 days</button>
+              </div>
+              <label class="burn-chip" for="burnCheckbox" title="Delete the share after the first open">
+                <input type="checkbox" id="burnCheckbox">
+                <svg class="ico flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 2.8c.6 3.3 4.7 4.7 4.7 9.4a4.7 4.7 0 0 1-9.4.1c0-1.7.7-2.8 1.6-3.7.2 1.5.9 2.2 1.7 2.5-.2-2.7.4-5.5 1.4-8.3z" fill="currentColor" stroke="none"/><path d="M12 13.2c1.3.9 1.9 1.9 1.9 3a1.9 1.9 0 0 1-3.8 0c0-1.1.7-2.1 1.9-3z" fill="#fff7f2" stroke="none"/></svg>
+                <span>Burn after read</span>
+              </label>
+            </div>
+
+            <div class="options-row controls-row">
+              <div class="option-group views-control" id="viewsGroup" title="How many times this share can be opened">
+                <span class="options-label" id="viewsLabel">Max views</span>
+                <div class="views-chips" role="group" aria-labelledby="viewsLabel">
+                  <button type="button" class="views-chip selected" data-views="0" aria-pressed="true" aria-label="Unlimited views" title="Unlimited views">∞</button>
+                  <button type="button" class="views-chip" data-views="1" aria-pressed="false" aria-label="Maximum 1 view" title="1 view">1</button>
+                  <button type="button" class="views-chip" data-views="5" aria-pressed="false" aria-label="Maximum 5 views" title="5 views">5</button>
+                </div>
+                <span class="lock-note" id="viewsLockNote" hidden>Locked to 1 by burn after read</span>
+              </div>
+
+              <div class="password-field" id="passwordField">
+                <div class="pw-box">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+                  <label for="passwordInput" class="sr-only">Optional password</label>
+                  <input id="passwordInput" type="password" minlength="4" maxlength="128" placeholder="Optional password" autocomplete="new-password">
+                  <button type="button" id="togglePasswordBtn" class="eye-btn" aria-label="Show password" aria-pressed="false" title="Show password">
+                    <svg class="ico eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="ico eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9.8 6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.9 3.7M6.3 8.2A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5c1.3 0 2.5-.3 3.6-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                  </button>
+                </div>
+                <button type="button" id="passwordSwitch" class="pw-switch" role="switch" aria-checked="false" aria-label="Protect this share with a password" title="Protect with a password"><span class="pw-knob"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <p class="editor-hint" id="editorHint">Indentation and line breaks are kept exactly as written • up to 200,000 characters.</p>
+
+          <div class="send-actions">
+            <button type="button" id="shareBtn" class="btn btn-primary btn-big share-btn">
+              <span class="btn-label">Create share</span>
+              <svg class="btn-arrow" viewBox="0 0 34 16" width="30" height="16" aria-hidden="true"><path d="M2 8.5h27M22 2.5l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="btn-note">You'll get a 4-character code</span>
+            </button>
+            <button type="button" id="clearSendBtn" class="btn btn-outline btn-clear-send" aria-label="Clear the send box" title="Clear the text, file, name and password to start a new share">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 19.5 3.8 14.7a1.6 1.6 0 0 1 0-2.3l8.4-8.4a1.6 1.6 0 0 1 2.3 0l5.5 5.5a1.6 1.6 0 0 1 0 2.3l-7 7z"/><path d="M8.2 8.2l8 8"/><path d="M9.6 19.5H20"/></svg>
+              <span class="btn-label">Clear</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" id="swapBtn" class="swap-btn" aria-label="Jump to the code boxes" title="Got a code? Type it in Receive">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14m0 0-3.5-3.5M19 9l-3.5 3.5M19 15H5m0 0 3.5-3.5M5 15l3.5 3.5"/></svg>
+      </button>
+
+      <!-- ============================ RECEIVE ============================ -->
+      <section class="card receive-card" id="receiveCard" aria-labelledby="receiveTitle">
+        <div class="card-head">
+          <span class="head-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v10.5m0 0 4.5-4.5M12 15.5 7.5 11"/><path d="M5 16v2a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-2"/></svg>
+          </span>
+          <div class="head-text">
+            <h2 id="receiveTitle">Receive</h2>
+            <p class="card-sub">Enter the 4-character code</p>
+          </div>
+          <p class="head-aside">Codes are case-insensitive</p>
+        </div>
+
+        <div class="receive-main">
+          <div class="code-row" role="group" aria-label="4-character share code">
+            <div class="code-slot">
+              <input class="code-box" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Code character 1">
+              <svg class="code-underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 7 C 26 2, 52 10, 96 5" fill="none" stroke="#6b4df0" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="code-caret" aria-hidden="true">^</span>
+            </div>
+            <div class="code-slot">
+              <input class="code-box" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Code character 2">
+              <svg class="code-underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 7 C 26 2, 52 10, 96 5" fill="none" stroke="#6b4df0" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="code-caret" aria-hidden="true">^</span>
+            </div>
+            <div class="code-slot">
+              <input class="code-box" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Code character 3">
+              <svg class="code-underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 7 C 26 2, 52 10, 96 5" fill="none" stroke="#6b4df0" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="code-caret" aria-hidden="true">^</span>
+            </div>
+            <div class="code-slot">
+              <input class="code-box" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Code character 4">
+              <svg class="code-underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 7 C 26 2, 52 10, 96 5" fill="none" stroke="#6b4df0" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="code-caret" aria-hidden="true">^</span>
+            </div>
+          </div>
+
+          <p class="receive-hint">Did you get a code from someone? Type or paste it above.</p>
+
+          <div class="receive-actions">
+            <button id="openBtn" class="btn btn-dark btn-fetch" type="button">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <span class="btn-label">Fetch</span>
+            </button>
+            <button id="pasteCodeBtn" class="btn btn-outline btn-paste-code" type="button" aria-label="Paste a code from the clipboard" title="Paste a 4-character code or share link from your clipboard (Ctrl+V)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="11" height="15.5" rx="2"/><path d="M9.5 5V4a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 4v1"/><path d="M9.8 11.2h4.4M9.8 14.6h4.4M9.8 18h2.8"/></svg>
+              <span class="btn-label">Paste</span>
+            </button>
+            <button id="clearCodeBtn" class="btn btn-outline btn-clear-code" type="button" aria-label="Clear the 4 code boxes" title="Clear the code boxes and type a new code (Esc)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 19.5 3.8 14.7a1.6 1.6 0 0 1 0-2.3l8.4-8.4a1.6 1.6 0 0 1 2.3 0l5.5 5.5a1.6 1.6 0 0 1 0 2.3l-7 7z"/><path d="M8.2 8.2l8 8"/><path d="M9.6 19.5H20"/></svg>
+              <span class="btn-label">Clear</span>
+            </button>
+          </div>
+
+          <p class="demo-hint">Try demo code <button type="button" id="demoCodeBtn" class="demo-btn" title="Fill the boxes with the sample code K7QX">K7QX</button></p>
+
+          <form id="passwordForm" class="password-form" hidden>
+            <p class="password-prompt">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <span id="passwordPrompt">This share is locked. Enter its password to open it.</span>
+            </p>
+            <div class="unlock-row">
+              <label class="sr-only" for="unlockPasswordInput">Share password</label>
+              <input id="unlockPasswordInput" type="password" placeholder="Password" autocomplete="off">
+              <button id="unlockBtn" class="btn btn-dark btn-small" type="submit"><span class="btn-label">Unlock</span></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="receive-recent">
+          <p class="recent-label">Recent codes</p>
+          <div id="recentCodes" class="recent-codes"><span class="recent-empty">No recent codes yet — anything you open will show up here.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================ BOTTOM ROW ============================ -->
+    <div class="board-bottom">
+
+      <!-- ============================ AFTER YOU SHARE ============================ -->
+      <section class="card after-card" id="afterCard" aria-labelledby="afterTitle">
+        <div class="small-head">
+          <span class="check-badge" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14.5" fill="none" stroke="#2f9e63" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="82 10"/><path d="M11.5 18.5l4.2 4.2 8.8-9.2" fill="none" stroke="#2f9e63" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="small-head-text">
+            <h2 id="afterTitle">After you share</h2>
+            <p class="card-sub">Big code, QR &amp; link</p>
+          </div>
+        </div>
+
+        <div id="afterEmpty" class="after-empty">
+          <div class="after-grid" aria-hidden="true">
+            <div class="after-code-col">
+              <div class="after-code-row">
+                <div class="success-code is-sample"><span class="code-tile">K</span><span class="code-tile">7</span><span class="code-tile">Q</span><span class="code-tile">X</span></div>
+                <span class="icon-box"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.5"/></svg></span>
+              </div>
+              <p class="countdown"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 1.9"/></svg><span>Expires in 58:24</span></p>
+              <div class="expiry-bar"><span style="width:58%"></span></div>
+            </div>
+            <div class="qr-block">
+              <div class="qr-wrap is-sample">
+                <span class="qr-corner qr-tl"></span><span class="qr-corner qr-tr"></span><span class="qr-corner qr-bl"></span><span class="qr-corner qr-br"></span>
+                <canvas id="sampleQrCanvas" width="208" height="208" aria-hidden="true"></canvas>
+              </div>
+              <p class="qr-caption">Scan to open
+                <svg class="qr-arrow" viewBox="0 0 26 26" aria-hidden="true"><path d="M20 3c2 8-5 16-14 16M10 15l-4 4.5 6.5 1.5" fill="none" stroke="#1e1e27" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </p>
+            </div>
+            <div class="after-link-col">
+              <div class="link-input is-sample" id="sampleLink">/?code=K7QX</div>
+              <span class="sample-btn sample-btn-dark">Copy link</span>
+              <div class="after-actions">
+                <span class="sample-btn"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.5"/></svg>Copy code</span>
+                <span class="sample-btn"><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><path d="M8 11l7-4M8 13l7 4"/></svg>Share</span>
+              </div>
+            </div>
+          </div>
+          <p class="after-note"><span class="preview-pill">Example preview</span> Create a share and your real code, QR and link will appear here.</p>
+        </div>
+
+        <div id="successPanel" class="success-panel" hidden>
+          <div class="after-grid">
+            <div class="after-code-col">
+              <div class="after-code-row">
+                <div id="successCode" class="success-code" aria-label="Share code"></div>
+                <button type="button" id="copyCodeIconBtn" class="icon-box" aria-label="Copy code" title="Copy code">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.5"/></svg>
+                </button>
+              </div>
+              <p class="countdown"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 1.9"/></svg><span id="successCountdown">Expires in 59:59</span></p>
+              <div class="expiry-bar" id="expiryBar" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="expiryBarFill"></span></div>
+            </div>
+            <div class="qr-block">
+              <div class="qr-wrap">
+                <span class="qr-corner qr-tl"></span><span class="qr-corner qr-tr"></span><span class="qr-corner qr-bl"></span><span class="qr-corner qr-br"></span>
+                <canvas id="qrCanvas" width="208" height="208" aria-label="QR code for the share link"></canvas>
+              </div>
+              <p class="qr-caption">Scan to open
+                <svg class="qr-arrow" viewBox="0 0 26 26" aria-hidden="true"><path d="M20 3c2 8-5 16-14 16M10 15l-4 4.5 6.5 1.5" fill="none" stroke="#1e1e27" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </p>
+            </div>
+            <div class="after-link-col">
+              <label for="shareLink" class="sr-only">Direct link</label>
+              <input id="shareLink" class="link-input" type="text" readonly>
+              <button id="copyLinkBtn" class="btn btn-dark btn-pill" type="button"><span class="btn-label">Copy link</span></button>
+              <div class="after-actions">
+                <button id="copyCodeBtn" class="btn btn-outline btn-small" type="button">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.5"/></svg>
+                  <span class="btn-label">Copy code</span>
+                </button>
+                <button id="shareAnotherBtn" class="btn btn-outline btn-small" type="button">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><path d="M8 11l7-4M8 13l7 4"/></svg>
+                  <span class="btn-label">Share another</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="after-note" id="afterNote">Anyone with this code can view it until it expires.</p>
+        </div>
+      </section>
+
+      <!-- ============================ RECEIVED CONTENT ============================ -->
+      <section class="card received-card" id="receivedCard" aria-labelledby="receivedCardTitle">
+        <div class="small-head plain">
+          <div class="small-head-text">
+            <h2 id="receivedCardTitle">Received content</h2>
+            <p class="card-sub">Syntax highlighted • Line numbers</p>
+          </div>
+        </div>
+
+        <div id="receivedEmpty" class="received-empty">
+          <div class="code-window demo" aria-hidden="true">
+            <div class="code-window-bar">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.8.8 0 0 1-.8.8H7.8A.8.8 0 0 1 7 20V4.3a.8.8 0 0 1 .8-.8z"/><path d="M14 3.5v4h4"/></svg>
+              <span class="cw-name">app.py</span>
+              <span class="cw-meta">Python • 7 lines • 248 B</span>
+              <span class="cw-copy is-static"><svg class="ico" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v8A1.5 1.5 0 0 0 6 14.5h.5"/></svg>Copy</span>
+            </div>
+            <div class="demo-code">
+              <div class="demo-gutter">1
+2
+3
+4
+5
+6
+7</div>
+              <pre><code><span class="hl-com"># quick todo api</span>
+<span class="hl-kw">from</span> flask <span class="hl-kw">import</span> Flask, jsonify
+app = Flask(__name__)
+
+<span class="hl-fn">@app.get</span>(<span class="hl-str">"/tasks"</span>)
+<span class="hl-kw">def</span> <span class="hl-fn">tasks</span>():
+    <span class="hl-kw">return</span> jsonify([<span class="hl-str">"ship it"</span>, <span class="hl-str">"drink coffee"</span>])</code></pre>
+            </div>
+          </div>
+          <div class="received-foot demo-foot" aria-hidden="true">
+            <span class="foot-item"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 1.9"/></svg>Expires in 58:24</span>
+            <span class="burn-state"><i class="burn-dot" aria-hidden="true"></i>Not burn-after-read</span>
+            <span class="sample-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v10.5m0 0 4.5-4.5M12 15.5 7.5 11"/><path d="M5 16v2a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-2"/></svg>Download</span>
+          </div>
+          <p class="after-note"><span class="preview-pill">Example preview</span> Fetch a code above and its content shows up here.</p>
+        </div>
+
+        <div id="receivedPanel" class="received-panel" hidden>
+          <div id="receivedContent"></div>
+        </div>
+      </section>
+
+      <!-- ============================ MY SHARES ============================ -->
+      <section class="card shares-card" id="sharesCard" aria-labelledby="sharesTitle">
+        <div class="small-head shares-head">
+          <div class="small-head-text">
+            <h2 id="sharesTitle">My Shares</h2>
+            <p class="card-sub">Your shares on this device</p>
+          </div>
+          <button type="button" id="clearSharesBtn" class="link-btn">Clear all</button>
+        </div>
+        <ul id="mySharesList" class="shares-list"></ul>
+        <p class="shares-footnote">Stored locally in your browser. Delete anytime.</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p class="footer-left">dropcode — Share text, code, images &amp; files with a 4-character code.</p>
+      <p class="footer-mid">Made for quick handoffs, not hosting.
+        <svg class="footer-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 19S3 13.5 3 7.8A4.8 4.8 0 0 1 12 5.3a4.8 4.8 0 0 1 9 2.5C21 13.5 12 19 12 19z" fill="none" stroke="#1e1e27" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+      <p class="footer-right">
+        <button type="button" class="footer-link" data-info="privacy">Privacy</button><span aria-hidden="true">·</span>
+        <button type="button" class="footer-link" data-info="terms">Terms</button><span aria-hidden="true">·</span>
+        <button type="button" class="footer-link" data-info="api">API</button><span aria-hidden="true">·</span>
+        <button type="button" class="footer-link" data-info="github">GitHub</button>
+      </p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast-stack" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
