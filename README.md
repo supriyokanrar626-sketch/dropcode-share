@@ -13,7 +13,11 @@ No account. No database. No build step.
 [![No database](https://img.shields.io/badge/Database-none-6B4DF0)](#project-structure)
 [![No build step](https://img.shields.io/badge/Build_step-none-2F9E63)](#tech-stack)
 
-<img src="docs/preview.png" alt="DropCode — Share anything with just 4 characters" width="100%" />
+<!-- <img src="docs/preview.png" alt="DropCode — Share anything with just 4 characters" width="100%" /> -->
+
+
+https://github.com/user-attachments/assets/fbb0fafe-fc35-4659-bb4c-75746598eeb3
+
 
 </div>
 
