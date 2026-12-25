@@ -1,0 +1,16 @@
+{
+  "name": "dropcode",
+  "version": "1.0.0",
+  "description": "Share text, code, images and files with a 4-character code.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}
