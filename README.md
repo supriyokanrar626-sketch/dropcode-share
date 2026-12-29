@@ -109,7 +109,7 @@ cp .env.example .env
 npm start
 ```
 
-Open **http://localhost:3000**.
+Open **http://localhost:3000**.  **Live Link** -> https://dropcode-share.vercel.app/
 
 `npm start` runs `node src/app.js`, serves `public/` locally, and runs an expiry cleanup every 60 seconds. Environment variables are also read from `.env` for local development (on Vercel they come from Project Settings).
 
