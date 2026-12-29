@@ -13,6 +13,7 @@ No account. No build step. Runs free on Vercel + Supabase.
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com)
 [![Vanilla JS](https://img.shields.io/badge/Frontend-Vanilla_JS-F7DF1E?logo=javascript&logoColor=black)](#tech-stack)
 [![No build step](https://img.shields.io/badge/Build_step-none-2F9E63)](#tech-stack)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="docs/preview.png" alt="DropCode — Share anything with just 4 characters" width="100%" />
 
@@ -322,6 +323,7 @@ For file shares, `type` is `"file"`, `text` is `null`, `file` is `{ "name", "siz
 ├── package.json
 ├── package-lock.json
 ├── .gitignore
+├── LICENSE                  MIT License
 └── README.md
 ```
 
@@ -344,6 +346,10 @@ data.json, uploads/        Legacy local storage from v1 — no longer read or wr
 ## Contributing
 
 Ideas, bug reports and pull requests are welcome — feel free to open an issue or fork the repo.
+
+## License
+
+[MIT](LICENSE) © 2026 Supriyo
 
 ---
 

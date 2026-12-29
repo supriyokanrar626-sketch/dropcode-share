@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "Share text, code, images and files with a 4-character code. Express on Vercel + Supabase.",
+  "license": "MIT",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
