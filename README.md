@@ -7,6 +7,9 @@
 **Text, code, files and images — one short code, QR and link.**
 No account. No build step. Runs free on Vercel + Supabase.
 
+**[🚀 Live demo: dropcode-share.vercel.app](https://dropcode-share.vercel.app/)**
+
+[![Live demo](https://img.shields.io/badge/Live-dropcode--share.vercel.app-000000?logo=vercel&logoColor=white)](https://dropcode-share.vercel.app/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-3C873A?logo=nodejs&logoColor=white)](https://nodejs.org)
 [![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)](https://expressjs.com)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres_%2B_Storage-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
@@ -141,6 +144,8 @@ The test suite needs no credentials or network access. It runs the real SQL sche
 `.env` and `.env.*` are git-ignored (except `.env.example`).
 
 ## Deploying to Vercel (Hobby, free)
+
+> **Live deployment:** [dropcode-share.vercel.app](https://dropcode-share.vercel.app/) — health check at [`/api/health`](https://dropcode-share.vercel.app/api/health).
 
 1. **Push this repository to GitHub** (make sure `.env` is not committed).
 2. In the [Vercel dashboard](https://vercel.com/new), **Add New → Project** and import the repository.
