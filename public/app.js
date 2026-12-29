@@ -721,44 +721,94 @@
     if (clearSendBtn) clearSendBtn.disabled = true;
 
     try {
-      let response;
+      let data;
+      let creatorToken;
+
       if (isFileMode) {
-        const form = new FormData();
-        form.append('file', sharingFile, uploadName);
-        form.append('expiryMinutes', String(expiryMinutes));
-        form.append('maxViews', String(maxViews));
-        form.append('burnAfterRead', String(burnAfterRead));
-        if (password) form.append('password', password);
-        response = await fetch('/api/share/file', {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: form
-        });
-      } else {
-        const payload = {
-          text: sharingText,
-          expiryMinutes,
-          maxViews,
-          burnAfterRead,
-          password: password || undefined
-        };
-        response = await fetch('/api/share/text', {
+        // Files are uploaded in three steps so large files never pass through the
+        // app server: init (reserve a code + signed URL) -> direct upload to
+        // storage -> complete (start the expiry clock).
+        const initResponse = await fetch('/api/share/file/init', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            filename: uploadName,
+            size: sharingFile.size,
+            mime: sharingFile.type || 'application/octet-stream',
+            expiryMinutes,
+            maxViews,
+            burnAfterRead,
+            password: password || undefined
+          })
         });
-      }
+        const initData = await initResponse.json().catch(() => ({}));
+        if (!initResponse.ok) {
+          showToast(initData.error || 'Could not start the upload. Please try again.', 'error');
+          return;
+        }
 
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        showToast(data.error || 'Could not create the share. Please try again.', 'error');
-        return;
+        creatorToken = initData.creatorToken;
+        setButtonLoading(shareBtn, true, 'Uploading…');
+
+        const uploadForm = new FormData();
+        uploadForm.append('cacheControl', '3600');
+        uploadForm.append('', sharingFile, uploadName);
+        let uploadResponse;
+        try {
+          uploadResponse = await fetch(initData.uploadUrl, {
+            method: 'PUT',
+            headers: { 'x-upsert': 'false', Accept: 'application/json' },
+            body: uploadForm
+          });
+        } catch (uploadErr) {
+          showToast('Could not upload the file. Check your connection and try again.', 'error');
+          return;
+        }
+        if (!uploadResponse.ok) {
+          const uploadError = await uploadResponse.json().catch(() => ({}));
+          const message = uploadError.message || uploadError.error || 'Please try again.';
+          showToast(`Could not upload the file: ${message}`, 'error');
+          return;
+        }
+
+        const completeResponse = await fetch('/api/share/file/complete', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'x-creator-token': creatorToken
+          },
+          body: JSON.stringify({ code: initData.code })
+        });
+        data = await completeResponse.json().catch(() => ({}));
+        if (!completeResponse.ok) {
+          showToast(data.error || 'Could not finish the upload. Please try again.', 'error');
+          return;
+        }
+      } else {
+        const response = await fetch('/api/share/text', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            text: sharingText,
+            expiryMinutes,
+            maxViews,
+            burnAfterRead,
+            password: password || undefined
+          })
+        });
+        data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          showToast(data.error || 'Could not create the share. Please try again.', 'error');
+          return;
+        }
+        creatorToken = data.creatorToken;
       }
 
       const textName = activeTab === 'code' ? 'snippet.py' : 'note.txt';
       addMyShare({
         code: data.code,
-        creatorToken: data.creatorToken,
+        creatorToken,
         type: isFileMode ? 'file' : 'text',
         kind: isFileMode ? (sharingFile.type.indexOf('image/') === 0 ? 'image' : 'file') : 'text',
         name: isFileMode ? uploadName : (customName || textName),
@@ -2083,8 +2133,8 @@
   // -------------------------------------------------------------------------
 
   const INFO_MESSAGES = {
-    api: 'DropCode API: POST /api/share/text or /api/share/file creates a share, GET /api/share/:code opens it, POST /api/share/:code/unlock opens protected shares, and DELETE /api/share/:code removes your share. See README.md for the full reference.',
-    github: 'DropCode is a small local Node.js + Express app with no build step. Everything lives in this folder: server.js and the public/index.html, public/style.css and public/app.js files.',
+    api: 'DropCode API: POST /api/share/text creates a text share, POST /api/share/file/init then /api/share/file/complete creates a file share, GET /api/share/:code opens it, POST /api/share/:code/unlock opens protected shares, and DELETE /api/share/:code removes your share. See README.md for the full reference.',
+    github: 'DropCode is a small Node.js + Express app with no build step, deployed on Vercel with Supabase for the database and file storage. The frontend lives in public/ and the backend in src/.',
     privacy: 'No accounts, no cookies, no tracking. My Shares and recent codes stay only in this browser, and uploaded files are deleted once a share expires, runs out of views, or is removed.',
     terms: 'DropCode is meant for quick, casual handoffs. Do not share malware or anything illegal. Shares expire automatically and you can delete your own shares anytime.'
   };
