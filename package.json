@@ -2,15 +2,22 @@
   "name": "dropcode",
   "version": "1.0.0",
   "description": "Share text, code, images and files with a 4-character code.",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node server.js"
+    "build": "tailwindcss -i src/styles/input.css -o public/app.css --minify",
+    "prestart": "npm run build",
+    "start": "node src/server.js",
+    "dev:css": "tailwindcss -i src/styles/input.css -o public/app.css --watch",
+    "dev:server": "node --watch src/server.js",
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
     "express": "^4.21.2",
-    "multer": "^2.0.2"
+    "multer": "^2.0.2",
+    "tailwindcss": "^4.3.5"
   }
 }
